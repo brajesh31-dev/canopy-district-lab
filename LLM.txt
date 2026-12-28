@@ -1,0 +1,2 @@
+# Canopy District Lab
+Independent educational urban planning scenario app. See README.md and docs/methodology.md. The default data and intervention effects are synthetic. Do not describe the app as a scientifically validated forecast or official NASA submission. Source verification: node --test tests/*.test.mjs; no external dependencies.
