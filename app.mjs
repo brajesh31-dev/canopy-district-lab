@@ -5,6 +5,7 @@ const n=v=>Number(v).toFixed(1),status=t=>$('#status').textContent=t,labels={hea
 function color(v){const hue=100-0.85*Math.max(0,Math.min(100,v));return 'hsl('+hue+' 43% '+(87-0.18*v)+'%)'}
 function choose(id,scroll=false){active=id;render();if(scroll)$('#district-name').scrollIntoView({block:'nearest'});const target=document.querySelector('[data-district="'+id+'"]');if(target&&scroll)target.focus({preventScroll:true})}
 function render(){
+ $('#dataset-caption').textContent=provenance==='Synthetic teaching dataset'?'SYNTHETIC DISTRICTS':'USER-SUPPLIED DISTRICTS';
  const report=summarize(districts,weights,plan);$('#base').textContent=n(report.base);$('#after').textContent=n(report.after);$('#benefit').textContent=n(report.reduction);$('#cost').textContent=report.cost+' / '+budget;$('#remaining').textContent=report.cost>budget?'Over by '+(report.cost-budget)+' credits':(budget-report.cost)+' credits remaining';
  $('#budget-value').textContent=budget;$('#budget-help').textContent=report.cost>budget?'Over budget. Remove an investment or raise the budget.':'Credits available: '+(budget-report.cost)+'.';$('#clear').disabled=!Object.keys(plan).length;
  const layer=$('#layer').value,map=$('#map');map.replaceChildren();
